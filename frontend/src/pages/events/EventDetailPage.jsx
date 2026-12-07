@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import api, { errorMessage } from '../../api/client.js'
 import { useAuth } from '../../context/AuthContext.jsx'
 import RegisterButton from '../../components/RegisterButton.jsx'
-import { Badge, EVENT_STATUS, EVENT_TYPE, formatDateTime } from '../../utils/format.jsx'
+import { Badge, EVENT_STATUS, EVENT_TYPE, Icon, categoryColor, dateParts, formatDateTime } from '../../utils/format.jsx'
 
 export default function EventDetailPage() {
   const { id } = useParams()
@@ -23,41 +23,68 @@ export default function EventDetailPage() {
   if (!event) return <p className="muted">Chargement…</p>
 
   const isManager = user && (user.role === 'ADMIN' || user.id === event.organizerId)
-  const cover = event.imageUrl ? { backgroundImage: `url(${event.imageUrl})` } : {}
+  const color = categoryColor(event.categoryName)
+  const d = dateParts(event.startDate)
+  const full = event.remainingPlaces === 0
+  const taken = event.capacity ? Math.round((event.takenPlaces / event.capacity) * 100) : 0
 
   return (
-    <div className="detail">
-      <div>
-        <div className="detail-cover" style={cover} />
-        <div className="actions" style={{ marginBottom: 8 }}>
-          <Badge map={EVENT_STATUS} value={event.status} />
-          <span className="badge badge-blue">{event.categoryName}</span>
-          <span className="badge">{EVENT_TYPE[event.type]}</span>
+    <div style={{ '--c': color }}>
+      <Link to="/" className="back-link">Tous les événements</Link>
+
+      <section className={`event-hero ${event.imageUrl ? 'photo' : 'pattern'}`}
+        style={{ '--c': color, ...(event.imageUrl ? { backgroundImage: `url(${event.imageUrl})` } : {}) }}>
+        <div className="tags">
+          <span className="tag-light">{event.categoryName}</span>
+          <span className="tag-light">
+            <Icon name={event.type === 'EN_LIGNE' ? 'screen' : 'pin'} size={14} />{EVENT_TYPE[event.type]}
+          </span>
+          {event.status !== 'PUBLISHED' && <Badge map={EVENT_STATUS} value={event.status} />}
         </div>
         <h1>{event.title}</h1>
-        <p className="muted">Organisé par {event.organizerName}</p>
-        <p className="description">{event.description}</p>
-      </div>
+        <p>Organisé par {event.organizerName}</p>
+      </section>
 
-      <aside className="card">
-        <div className="info-list">
-          <div><span className="muted">Début</span><b>{formatDateTime(event.startDate)}</b></div>
-          <div><span className="muted">Fin</span><b>{formatDateTime(event.endDate)}</b></div>
-          <div><span className="muted">Inscriptions jusqu'au</span><b>{formatDateTime(event.registrationDeadline)}</b></div>
-          <div><span className="muted">Lieu</span><b>{event.location}</b></div>
-          <div><span className="muted">Places</span><b>{event.remainingPlaces} / {event.capacity}</b></div>
-          {event.requiresApproval && <div><span className="muted">Validation</span><b>Sur demande</b></div>}
+      <div className="detail">
+        <div>
+          <h2>À propos</h2>
+          <p className="description">{event.description || 'Pas de description pour cet événement.'}</p>
+          <div className="facts">
+            <div className="fact"><Icon name="calendar" /><div><small>Début</small><b>{formatDateTime(event.startDate)}</b></div></div>
+            <div className="fact"><Icon name="clock" /><div><small>Fin</small><b>{formatDateTime(event.endDate)}</b></div></div>
+            <div className="fact"><Icon name={event.type === 'EN_LIGNE' ? 'screen' : 'pin'} /><div><small>Lieu</small><b>{event.location}</b></div></div>
+            <div className="fact"><Icon name="ticket" /><div><small>Inscriptions jusqu'au</small><b>{formatDateTime(event.registrationDeadline)}</b></div></div>
+          </div>
         </div>
 
-        {isManager ? (
-          <div className="actions">
-            <Link className="btn btn-outline" to={`/organizer/events/${event.id}/edit`}>Modifier</Link>
-            <Link className="btn btn-primary" to={`/organizer/events/${event.id}/registrations`}>Voir les inscrits</Link>
+        <aside className="pass" style={{ '--c': color }}>
+          <div className="pass-head">
+            <div className="big">{d.day} {d.month}</div>
+            <div className="sub">{d.weekday} à {d.time}</div>
+            <div className={`seats ${full ? 'full' : ''}`}>
+              <div className="seats-bar"><i style={{ width: `${taken}%` }} /></div>
+              <div className="seats-text">
+                <b>{full ? 'Complet' : `${event.remainingPlaces} place${event.remainingPlaces > 1 ? 's' : ''} libre${event.remainingPlaces > 1 ? 's' : ''}`}</b>
+                <span>{event.takenPlaces} / {event.capacity} inscrits</span>
+              </div>
+            </div>
           </div>
-        ) : (
-          <RegisterButton event={event} onChange={load} />
-        )}
-      </aside>
+          <div className="ticket-perf" />
+          <div className="pass-body">
+            {event.requiresApproval && (
+              <p className="muted" style={{ marginTop: 0 }}>Les places sont attribuées par l'organisateur après examen des demandes.</p>
+            )}
+            {isManager ? (
+              <div className="actions">
+                <Link className="btn btn-primary" to={`/organizer/events/${event.id}/registrations`}>Voir les inscrits</Link>
+                <Link className="btn btn-outline" to={`/organizer/events/${event.id}/edit`}>Modifier</Link>
+              </div>
+            ) : (
+              <RegisterButton event={event} onChange={load} />
+            )}
+          </div>
+        </aside>
+      </div>
     </div>
   )
 }

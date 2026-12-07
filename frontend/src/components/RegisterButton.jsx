@@ -18,7 +18,7 @@ export default function RegisterButton({ event, onChange }) {
 
   useEffect(loadMine, [event.id, user])
 
-  if (!user) return <Link to="/login" className="btn btn-primary btn-block">Se connecter pour s'inscrire</Link>
+  if (!user) return <Link to="/login" className="btn btn-primary btn-lg btn-block">Se connecter pour s'inscrire</Link>
   if (user.role !== 'STUDENT') return <p className="muted">Seuls les étudiants peuvent s'inscrire.</p>
 
   const active = registration && (registration.status === 'PENDING' || registration.status === 'CONFIRMED')
@@ -57,9 +57,9 @@ export default function RegisterButton({ event, onChange }) {
         <p>Votre inscription : <Badge map={REGISTRATION_STATUS} value={registration.status} /></p>
       )}
       {active ? (
-        <button className="btn btn-danger btn-block" onClick={cancel}>Annuler mon inscription</button>
+        <button className="btn btn-danger btn-lg btn-block" onClick={cancel}>Annuler mon inscription</button>
       ) : (
-        <button className="btn btn-primary btn-block" onClick={register}
+        <button className="btn btn-primary btn-lg btn-block" onClick={register}
           disabled={closed || event.remainingPlaces === 0 || registration?.status === 'REJECTED'}>
           {closed ? 'Inscriptions fermées'
             : event.remainingPlaces === 0 ? 'Complet'

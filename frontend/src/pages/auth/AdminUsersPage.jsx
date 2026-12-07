@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx'
 import { formatDate } from '../../utils/format.jsx'
 
 const ROLES = ['STUDENT', 'ORGANIZER', 'ADMIN']
+const ROLE_LABELS = { STUDENT: 'Étudiant', ORGANIZER: 'Organisateur', ADMIN: 'Administrateur' }
 
 export default function AdminUsersPage() {
   const { user: me } = useAuth()
@@ -46,7 +47,7 @@ export default function AdminUsersPage() {
         </div>
         <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
           <option value="">Tous les rôles</option>
-          {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+          {ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
         </select>
       </div>
       {error && <div className="alert alert-error">{error}</div>}
@@ -62,7 +63,7 @@ export default function AdminUsersPage() {
                 <td>{u.email}</td>
                 <td>
                   <select value={u.role} disabled={u.id === me.id} onChange={(e) => changeRole(u.id, e.target.value)}>
-                    {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                    {ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
                   </select>
                 </td>
                 <td>{formatDate(u.createdAt)}</td>
