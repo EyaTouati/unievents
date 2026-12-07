@@ -1,7 +1,7 @@
 package tn.univ.unievents.dto.notification;
 
-import tn.univ.unievents.entity.Notification;
-import tn.univ.unievents.enums.NotificationType;
+import tn.univ.unievents.model.Notification;
+import tn.univ.unievents.model.NotificationType;
 
 import java.time.LocalDateTime;
 

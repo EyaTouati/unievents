@@ -1,8 +1,8 @@
 package tn.univ.unievents.dto.registration;
 
-import tn.univ.unievents.entity.Registration;
-import tn.univ.unievents.enums.EventStatus;
-import tn.univ.unievents.enums.RegistrationStatus;
+import tn.univ.unievents.model.Registration;
+import tn.univ.unievents.model.EventStatus;
+import tn.univ.unievents.model.RegistrationStatus;
 
 import java.time.LocalDateTime;
 

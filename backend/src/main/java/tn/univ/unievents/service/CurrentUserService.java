@@ -1,9 +1,9 @@
 package tn.univ.unievents.service;
 
 import org.springframework.stereotype.Service;
-import tn.univ.unievents.entity.User;
-import tn.univ.unievents.enums.Role;
-import tn.univ.unievents.exception.ForbiddenException;
+import tn.univ.unievents.model.User;
+import tn.univ.unievents.model.Role;
+import tn.univ.unievents.exception.BusinessException;
 import tn.univ.unievents.exception.ResourceNotFoundException;
 import tn.univ.unievents.repository.UserRepository;
 
@@ -28,7 +28,7 @@ public class CurrentUserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Utilisateur introuvable"));
         if (!user.isActive()) {
-            throw new ForbiddenException("Ce compte est désactivé");
+            throw new BusinessException("Ce compte est désactivé");
         }
         return user;
     }
@@ -36,7 +36,7 @@ public class CurrentUserService {
     public User requireRole(Long userId, Role... roles) {
         User user = get(userId);
         if (Arrays.stream(roles).noneMatch(r -> r == user.getRole())) {
-            throw new ForbiddenException("Action réservée au rôle : " + Arrays.toString(roles));
+            throw new BusinessException("Action réservée au rôle : " + Arrays.toString(roles));
         }
         return user;
     }

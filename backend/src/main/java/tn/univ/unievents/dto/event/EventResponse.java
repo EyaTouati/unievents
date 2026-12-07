@@ -1,8 +1,8 @@
 package tn.univ.unievents.dto.event;
 
-import tn.univ.unievents.entity.Event;
-import tn.univ.unievents.enums.EventStatus;
-import tn.univ.unievents.enums.EventType;
+import tn.univ.unievents.model.Event;
+import tn.univ.unievents.model.EventStatus;
+import tn.univ.unievents.model.EventType;
 
 import java.time.LocalDateTime;
 

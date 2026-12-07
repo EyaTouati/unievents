@@ -1,8 +1,8 @@
 package tn.univ.unievents.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import tn.univ.unievents.entity.Notification;
-import tn.univ.unievents.enums.NotificationType;
+import tn.univ.unievents.model.Notification;
+import tn.univ.unievents.model.NotificationType;
 
 import java.util.List;
 

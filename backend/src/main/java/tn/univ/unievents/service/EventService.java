@@ -3,17 +3,16 @@ package tn.univ.unievents.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.univ.unievents.dto.event.EventRequest;
-import tn.univ.unievents.entity.Event;
-import tn.univ.unievents.entity.Registration;
-import tn.univ.unievents.entity.User;
-import tn.univ.unievents.enums.EventStatus;
-import tn.univ.unievents.enums.EventType;
-import tn.univ.unievents.enums.NotificationType;
-import tn.univ.unievents.enums.RegistrationStatus;
-import tn.univ.unievents.enums.Role;
+import tn.univ.unievents.model.Event;
+import tn.univ.unievents.model.Registration;
+import tn.univ.unievents.model.User;
+import tn.univ.unievents.model.EventStatus;
+import tn.univ.unievents.model.EventType;
+import tn.univ.unievents.model.NotificationType;
+import tn.univ.unievents.model.RegistrationStatus;
+import tn.univ.unievents.model.Role;
 import tn.univ.unievents.exception.BadRequestException;
 import tn.univ.unievents.exception.BusinessException;
-import tn.univ.unievents.exception.ForbiddenException;
 import tn.univ.unievents.exception.ResourceNotFoundException;
 import tn.univ.unievents.repository.EventRepository;
 import tn.univ.unievents.repository.RegistrationRepository;
@@ -178,7 +177,7 @@ public class EventService {
     public void checkCanManage(Long userId, Event e) {
         User user = currentUserService.get(userId);
         if (!canManage(user, e)) {
-            throw new ForbiddenException("Vous n'êtes pas l'organisateur de cet événement");
+            throw new BusinessException("Vous n'êtes pas l'organisateur de cet événement");
         }
     }
 

@@ -1,12 +1,15 @@
 package tn.univ.unievents.controller;
 
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.univ.unievents.dto.user.ActiveRequest;
 import tn.univ.unievents.dto.user.RoleRequest;
 import tn.univ.unievents.dto.user.UpdateProfileRequest;
+import tn.univ.unievents.dto.user.UserRequest;
 import tn.univ.unievents.dto.user.UserResponse;
-import tn.univ.unievents.enums.Role;
+import tn.univ.unievents.model.Role;
 import tn.univ.unievents.service.UserService;
 
 import java.util.List;
@@ -40,6 +43,22 @@ public class UserController {
     @GetMapping("/{id}")
     public UserResponse get(@RequestParam Long userId, @PathVariable Long id) {
         return UserResponse.from(userService.getUser(userId, id));
+    }
+
+    @PostMapping
+    public ResponseEntity<UserResponse> create(@RequestParam Long userId, @Valid @RequestBody UserRequest req) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(UserResponse.from(userService.create(userId, req)));
+    }
+
+    @PutMapping("/{id}")
+    public UserResponse update(@RequestParam Long userId, @PathVariable Long id, @Valid @RequestBody UserRequest req) {
+        return UserResponse.from(userService.update(userId, id, req));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@RequestParam Long userId, @PathVariable Long id) {
+        userService.delete(userId, id);
+        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/{id}/role")
