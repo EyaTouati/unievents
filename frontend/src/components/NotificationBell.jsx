@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import api from '../api/client.js'
+import { Icon } from '../utils/format.jsx'
 
 /** Cloche dans la barre de navigation, avec le nombre de notifications non lues. */
 export default function NotificationBell() {
@@ -17,8 +18,10 @@ export default function NotificationBell() {
   }, [location.pathname])
 
   return (
-    <Link to="/notifications" className="bell" title="Notifications">
-      🔔{count > 0 && <span className="bell-count">{count}</span>}
+    <Link to="/notifications" className="icon-btn" title="Notifications"
+      aria-label={count > 0 ? `${count} notification(s) non lue(s)` : 'Notifications'}>
+      <Icon name="bell" size={20} />
+      {count > 0 && <span className="bell-count">{count}</span>}
     </Link>
   )
 }
