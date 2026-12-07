@@ -1,14 +1,17 @@
-package tn.univ.unievents.entity;
+package tn.univ.unievents.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import tn.univ.unievents.enums.EventStatus;
-import tn.univ.unievents.enums.EventType;
+import tn.univ.unievents.model.EventStatus;
+import tn.univ.unievents.model.EventType;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -64,4 +67,13 @@ public class Event {
     private Category category;
 
     private LocalDateTime createdAt;
+
+    /**
+     * Côté inverse de l'association Registration -> Event (bidirectionnelle).
+     * mappedBy = "event" : la clé étrangère est dans la table registrations.
+     * @JsonIgnore évite la boucle infinie event -> registrations -> event -> ...
+     */
+    @OneToMany(mappedBy = "event")
+    @JsonIgnore
+    private List<Registration> registrations = new ArrayList<>();
 }

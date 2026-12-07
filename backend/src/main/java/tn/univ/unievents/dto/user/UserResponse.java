@@ -1,7 +1,7 @@
 package tn.univ.unievents.dto.user;
 
-import tn.univ.unievents.entity.User;
-import tn.univ.unievents.enums.Role;
+import tn.univ.unievents.model.User;
+import tn.univ.unievents.model.Role;
 
 import java.time.LocalDateTime;
 

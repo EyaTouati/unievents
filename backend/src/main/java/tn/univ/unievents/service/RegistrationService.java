@@ -2,15 +2,14 @@ package tn.univ.unievents.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tn.univ.unievents.entity.Event;
-import tn.univ.unievents.entity.Registration;
-import tn.univ.unievents.entity.User;
-import tn.univ.unievents.enums.EventStatus;
-import tn.univ.unievents.enums.NotificationType;
-import tn.univ.unievents.enums.RegistrationStatus;
-import tn.univ.unievents.enums.Role;
+import tn.univ.unievents.model.Event;
+import tn.univ.unievents.model.Registration;
+import tn.univ.unievents.model.User;
+import tn.univ.unievents.model.EventStatus;
+import tn.univ.unievents.model.NotificationType;
+import tn.univ.unievents.model.RegistrationStatus;
+import tn.univ.unievents.model.Role;
 import tn.univ.unievents.exception.BusinessException;
-import tn.univ.unievents.exception.ForbiddenException;
 import tn.univ.unievents.exception.ResourceNotFoundException;
 import tn.univ.unievents.repository.EventRepository;
 import tn.univ.unievents.repository.RegistrationRepository;
@@ -18,7 +17,7 @@ import tn.univ.unievents.repository.RegistrationRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static tn.univ.unievents.enums.RegistrationStatus.*;
+import static tn.univ.unievents.model.RegistrationStatus.*;
 
 /**
  * Cœur métier du projet : même logique que la méthode emprunter() du TP 6.
@@ -89,7 +88,7 @@ public class RegistrationService {
     public Registration cancel(Long registrationId, Long studentId) {
         Registration r = findRegistration(registrationId);
         if (!r.getStudent().getId().equals(studentId)) {
-            throw new ForbiddenException("Cette inscription ne vous appartient pas");
+            throw new BusinessException("Cette inscription ne vous appartient pas");
         }
         if (!ACTIVE.contains(r.getStatus())) {
             throw new BusinessException("Cette inscription n'est pas active");
@@ -143,6 +142,29 @@ public class RegistrationService {
         return registrationRepository.findByStudentIdAndEventStatusAndStatus(studentId, EventStatus.COMPLETED, CONFIRMED);
     }
 
+    /** Toutes les inscriptions, filtrées par statut si demandé (administrateur). */
+    public List<Registration> listAll(Long adminId, RegistrationStatus status) {
+        currentUserService.requireRole(adminId, Role.ADMIN);
+        return status == null
+                ? registrationRepository.findAllByOrderByRegisteredAtDesc()
+                : registrationRepository.findByStatusOrderByRegisteredAtDesc(status);
+    }
+
+    public Registration getById(Long id) {
+        return findRegistration(id);
+    }
+
+    /** Suppression par l'administrateur (règle I8) : seulement une inscription annulée ou refusée. */
+    @Transactional
+    public void delete(Long id, Long adminId) {
+        currentUserService.requireRole(adminId, Role.ADMIN);
+        Registration r = findRegistration(id);
+        if (ACTIVE.contains(r.getStatus())) {
+            throw new BusinessException("Une inscription en cours ne peut pas être supprimée : annulez-la d'abord"); // I8
+        }
+        registrationRepository.delete(r);
+    }
+
     // ===== Méthodes utilitaires =====
 
     private Registration findPendingForOrganizer(Long registrationId, Long organizerId) {
@@ -158,7 +180,7 @@ public class RegistrationService {
         User user = currentUserService.get(userId);
         boolean owner = event.getOrganizer().getId().equals(user.getId());
         if (!owner && user.getRole() != Role.ADMIN) {
-            throw new ForbiddenException("Vous n'êtes pas l'organisateur de cet événement");
+            throw new BusinessException("Vous n'êtes pas l'organisateur de cet événement");
         }
     }
 

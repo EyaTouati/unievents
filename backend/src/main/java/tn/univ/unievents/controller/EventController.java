@@ -7,8 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.univ.unievents.dto.event.EventRequest;
 import tn.univ.unievents.dto.event.EventResponse;
-import tn.univ.unievents.entity.Event;
-import tn.univ.unievents.enums.EventType;
+import tn.univ.unievents.model.Event;
+import tn.univ.unievents.model.EventType;
 import tn.univ.unievents.service.EventService;
 
 import java.time.LocalDate;

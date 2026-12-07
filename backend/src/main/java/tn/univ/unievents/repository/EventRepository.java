@@ -1,8 +1,8 @@
 package tn.univ.unievents.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import tn.univ.unievents.entity.Event;
-import tn.univ.unievents.enums.EventStatus;
+import tn.univ.unievents.model.Event;
+import tn.univ.unievents.model.EventStatus;
 
 import java.time.LocalDateTime;
 import java.util.List;

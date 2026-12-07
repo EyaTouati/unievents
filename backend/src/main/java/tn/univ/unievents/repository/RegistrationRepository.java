@@ -1,9 +1,9 @@
 package tn.univ.unievents.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import tn.univ.unievents.entity.Registration;
-import tn.univ.unievents.enums.EventStatus;
-import tn.univ.unievents.enums.RegistrationStatus;
+import tn.univ.unievents.model.Registration;
+import tn.univ.unievents.model.EventStatus;
+import tn.univ.unievents.model.RegistrationStatus;
 
 import java.util.Collection;
 import java.util.List;
@@ -28,6 +28,12 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
                                                              RegistrationStatus status);
 
     boolean existsByEventId(Long eventId);
+
+    boolean existsByStudentId(Long studentId);
+
+    List<Registration> findAllByOrderByRegisteredAtDesc();
+
+    List<Registration> findByStatusOrderByRegisteredAtDesc(RegistrationStatus status);
 
     long countByStatusIn(Collection<RegistrationStatus> statuses);
 

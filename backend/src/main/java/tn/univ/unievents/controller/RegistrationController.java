@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.univ.unievents.dto.registration.RegistrationResponse;
-import tn.univ.unievents.enums.RegistrationStatus;
+import tn.univ.unievents.model.RegistrationStatus;
 import tn.univ.unievents.service.RegistrationService;
 
 import java.util.List;
@@ -30,6 +30,23 @@ public class RegistrationController {
                                                    @RequestParam(required = false) RegistrationStatus status) {
         return registrationService.listForEvent(eventId, userId, status).stream()
                 .map(RegistrationResponse::from).toList();
+    }
+
+    @GetMapping("/registrations")
+    public List<RegistrationResponse> listAll(@RequestParam Long userId,
+                                              @RequestParam(required = false) RegistrationStatus status) {
+        return registrationService.listAll(userId, status).stream().map(RegistrationResponse::from).toList();
+    }
+
+    @GetMapping("/registrations/{id}")
+    public RegistrationResponse get(@PathVariable Long id) {
+        return RegistrationResponse.from(registrationService.getById(id));
+    }
+
+    @DeleteMapping("/registrations/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id, @RequestParam Long userId) {
+        registrationService.delete(id, userId);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/registrations/me")

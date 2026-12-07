@@ -1,6 +1,6 @@
 package tn.univ.unievents.dto.category;
 
-import tn.univ.unievents.entity.Category;
+import tn.univ.unievents.model.Category;
 
 public record CategoryResponse(Long id, String name, String description) {
 

@@ -1,11 +1,11 @@
-package tn.univ.unievents.entity;
+package tn.univ.unievents.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import tn.univ.unievents.enums.NotificationType;
+import tn.univ.unievents.model.NotificationType;
 
 import java.time.LocalDateTime;
 

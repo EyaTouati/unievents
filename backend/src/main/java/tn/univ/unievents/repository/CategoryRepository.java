@@ -1,7 +1,7 @@
 package tn.univ.unievents.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import tn.univ.unievents.entity.Category;
+import tn.univ.unievents.model.Category;
 
 import java.util.List;
 

@@ -1,8 +1,8 @@
 package tn.univ.unievents.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import tn.univ.unievents.entity.User;
-import tn.univ.unievents.enums.Role;
+import tn.univ.unievents.model.User;
+import tn.univ.unievents.model.Role;
 
 import java.util.List;
 import java.util.Optional;

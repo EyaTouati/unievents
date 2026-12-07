@@ -1,4 +1,4 @@
-package tn.univ.unievents.enums;
+package tn.univ.unievents.model;
 
 public enum EventStatus {
     DRAFT, PUBLISHED, CANCELLED, COMPLETED

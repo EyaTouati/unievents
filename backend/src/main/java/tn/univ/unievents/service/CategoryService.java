@@ -3,13 +3,15 @@ package tn.univ.unievents.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.univ.unievents.dto.category.CategoryRequest;
-import tn.univ.unievents.entity.Category;
-import tn.univ.unievents.enums.Role;
+import tn.univ.unievents.model.Category;
+import tn.univ.unievents.model.Event;
+import tn.univ.unievents.model.Role;
 import tn.univ.unievents.exception.BusinessException;
 import tn.univ.unievents.exception.ResourceNotFoundException;
 import tn.univ.unievents.repository.CategoryRepository;
 import tn.univ.unievents.repository.EventRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -33,6 +35,16 @@ public class CategoryService {
     public Category findById(Long id) {
         return categoryRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Catégorie introuvable"));
+    }
+
+    /**
+     * Événements d'une catégorie : on parcourt l'association bidirectionnelle
+     * category.getEvents() (côté @OneToMany(mappedBy = "category")).
+     */
+    @Transactional(readOnly = true)
+    public List<Event> eventsOf(Long id) {
+        Category c = findById(id);
+        return new ArrayList<>(c.getEvents());
     }
 
     @Transactional
